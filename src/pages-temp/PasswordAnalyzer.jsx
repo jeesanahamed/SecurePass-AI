@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 
 
-function PasswordAnalyzer({user}) {
+function PasswordAnalyzer({user, onBack}) {
     
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -166,6 +166,13 @@ try {
     <div className="analyzer-page">
 
       <div className="analyzer-card">
+
+        <button
+  className="dashboard-back"
+  onClick={onBack}
+>
+  ← Back to Home
+</button>
 
         <h1>🔐 Password Analyzer</h1>
 

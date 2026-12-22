@@ -8,6 +8,8 @@ import PasswordAnalyzer from './pages-temp/PasswordAnalyzer.jsx';
 import PasswordGenerator from './pages-temp/PasswordGenerator.jsx';
 import PasswordBreachChecker from './pages-temp/PasswordBreachChecker.jsx';
 import Dashboard from './pages-temp/Dashboard.jsx';
+import AIRiskDetection from './pages-temp/AIRiskDetection.jsx';
+import AccountProtection from './pages-temp/AccountProtection.jsx';
 
 
 function App() {
@@ -100,6 +102,24 @@ if (page === 'register') {
   if (page === 'breach') {
     return <PasswordBreachChecker onBack={() => setPage('home')} />;
   }
+
+  if (page === 'account-protection') {
+  return (
+    <AccountProtection
+      user={user}
+      onBack={() => setPage('home')}
+    />
+  );
+}
+
+
+  if (page === 'ai-risk') {
+  return (
+    <AIRiskDetection
+      onBack={() => setPage('home')}
+    />
+  );
+}
 
   
 
@@ -245,18 +265,36 @@ if (page === 'register') {
 
 
 
+     <div className="feature-card">
+  <span>🤖</span>
+  <h3>AI Risk Detection</h3>
+  <p>
+    Identify common password security risks
+    using intelligent rule-based analysis.
+  </p>
 
-          <div className="feature-card">
-            <span>🤖</span>
-            <h3>AI Risk Detection</h3>
-            <p>Identify potential security risks intelligently.</p>
-          </div>
+  <button
+    className="primary-btn"
+    onClick={() => setPage('ai-risk')}
+  >
+    Detect Security Risks →
+  </button>
+</div>
 
-          <div className="feature-card">
-            <span>🛡️</span>
-            <h3>Account Protection</h3>
-            <p>Improve account security with additional protection.</p>
-          </div>
+        <div className="feature-card">
+  <span>🛡️</span>
+  <h3>Account Protection</h3>
+  <p>
+    Monitor your account security and verify your email address.
+  </p>
+
+  <button
+    className="primary-btn"
+    onClick={() => setPage('account-protection')}
+  >
+    Protect My Account →
+  </button>
+</div>
         </div>
       </section>
 
